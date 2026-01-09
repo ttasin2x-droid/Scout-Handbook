@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scout World - Scout Handbook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CORE SETTINGS --- */
+        :root {
+            --primary: #d93025;
+            --primary-hover: #b92015;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --text-dark: #1f2937;
+            --text-light: #4b5563;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; padding: 0; margin: 0; }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(217, 48, 37, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(217, 48, 37, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(217, 48, 37, 0); }
+        }
+
+        .animate-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0; /* Hidden initially */
+            animation-delay: 0.2s;
+        }
+
+        .delay-1 { animation-delay: 0.4s; }
+        .delay-2 { animation-delay: 0.6s; }
+
+        /* --- HEADER (Premium Glass) --- */
+        header {
+            position: sticky; 
+            top: 0;
+            width: 100%;
+            z-index: 2000;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            padding: 12px 40px; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -0.5px;
+        }
+        .logo i { color: var(--primary); }
+
+        nav ul { display: flex; gap: 20px; }
+
+        .nav-link {
+            font-family: 'Poppins', sans-serif;
+            color: #444;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.4);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+        
+        .nav-link:hover {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(217, 48, 37, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* --- HERO IMAGE (Seamless Fade) --- */
+        .hero-banner {
+            width: 100%;
+            position: relative;
+            line-height: 0;
+            /* Seamless fade to background */
+            -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+            mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+            z-index: 1;
+        }
+
+        .hero-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .container {
+            max-width: 950px;
+            margin: -80px auto 40px auto; 
+            padding: 40px;
+            /* Premium Frosted Glass */
+            background: rgba(255, 255, 255, 0.85); 
+            backdrop-filter: blur(25px);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            position: relative; 
+            z-index: 10;
+        }
+
+        /* --- TYPOGRAPHY & ELEMENTS --- */
+        h1.main-title {
+            text-align: center;
+            color: #1a202c;
+            font-weight: 700;
+            margin-bottom: 30px;
+            font-size: 32px;
+            text-shadow: 0 2px 2px rgba(0,0,0,0.05);
+        }
+
+        /* Purchase Button (Pulsing) */
+        .btn-wrapper { text-align: center; margin-bottom: 40px; }
+        
+        .btn-purchase {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            color: white;
+            padding: 16px 45px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(255, 75, 43, 0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: pulse 2s infinite; /* Pulsing effect */
+        }
+
+        .btn-purchase:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(255, 75, 43, 0.5);
+        }
+
+        /* Description Box */
+        .highlight-text {
+            background: linear-gradient(to bottom right, #ffffff, #f1f6ff);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            margin-bottom: 40px;
+        }
+        
+        .highlight-text h3 {
+            color: #1a73e8;
+            font-size: 22px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            font-size: 16px;
+            color: var(--text-light);
+        }
+        .feature-list li i {
+            margin-top: 5px;
+            margin-right: 10px;
+            flex-shrink: 0; /* Prevents icon shrinking */
+        }
+
+        /* Video */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            margin-bottom: 50px;
+            background: #000;
+            border-radius: 16px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            border: 4px solid white;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%; border: 0;
+        }
+
+        /* --- AUTHOR CARDS --- */
+        .section-title {
+            font-size: 26px;
+            color: #2d3748;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-card {
+            background: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            transition: all 0.4s ease;
+            /* Premium Shadow */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+        }
+        
+        .author-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: #e2e8f0;
+        }
+
+        .author-img {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid #f8fafc;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            display: block;
+            margin: 0 auto 20px auto;
+        }
+
+        .author-name {
+            font-size: 24px;
+            color: #1a202c;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        /* Small underline under name */
+        .author-name::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .author-bio {
+            color: #4a5568;
+            font-size: 16px;
+            text-align: justify;
+            line-height: 1.9;
+        }
+
+        /* Achievements Box */
+        .achievements-box {
+            background: #eff6ff;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+            border-left: 5px solid #3b82f6;
+        }
+        .achievements-box h4 {
+            margin: 0 0 15px 0;
+            color: #1e40af;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .achievements-box ul li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            color: #374151;
+            font-size: 15px;
+        }
+        /* Custom bullet point */
+        .achievements-box ul li::before {
+            content: '•';
+            color: #3b82f6;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            background: #1f2937; /* Dark Grey/Blue */
+            color: #e5e7eb;
+            margin-top: 60px;
+            border-top: 5px solid var(--primary);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        /* Improved Social Icons */
+        .glass-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 55px;
+            height: 55px;
+            font-size: 24px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 50%;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy effect */
+            color: white;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Specific Colors */
+        .glass-icon.youtube:hover { background: #ff0000; box-shadow: 0 10px 20px rgba(255,0,0,0.4); transform: translateY(-8px); }
+        .glass-icon.facebook:hover { background: #1877F2; box-shadow: 0 10px 20px rgba(24,119,242,0.4); transform: translateY(-8px); }
+        .glass-icon.instagram:hover { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); box-shadow: 0 10px 20px rgba(220,39,67,0.4); transform: translateY(-8px); border: none; }
+        .glass-icon.website:hover { background: #2ecc71; box-shadow: 0 10px 20px rgba(46,204,113,0.4); transform: translateY(-8px); }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            header { flex-direction: column; padding: 15px; gap: 15px; }
+            nav ul { gap: 10px; flex-wrap: wrap; justify-content: center; }
+            .container { margin-top: -40px; padding: 25px; width: 90%; }
+            .btn-purchase { padding: 12px 30px; font-size: 16px; }
+            h1.main-title { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-campground"></i>
+            Scout World
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" class="nav-link"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li><a href="#" class="nav-link"><i class="fa-solid fa-cart-shopping"></i> Shop</a></li>
+                <li><a href="https://sites.google.com/view/rakib-hasan-shipu-/home" class="nav-link" target="_blank"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero-banner">
+        <img src="https://i.postimg.cc/KjYWGNSW/Untitled-design-20260109-205647-0000.png" alt="Scout World Banner">
+    </div>
+
+    <div class="container animate-up">
+        
+        <h1 class="main-title">
+            <i class="fa-solid fa-book-open" style="color: var(--primary);"></i> স্কাউট হ্যান্ডবুক
+        </h1>
+        
+        <div class="btn-wrapper">
+            <a href="https://forms.gle/o3cBfkTibPN5AVGeA" target="_blank" class="btn-purchase">
+                <i class="fa-solid fa-bag-shopping"></i> Purchase / ক্রয়
+            </a>
+        </div>
+
+        <div class="highlight-text animate-up delay-1">
+            <h3><i class="fa-solid fa-circle-info"></i> বইয়ের বর্ণনা</h3>
+            <p style="font-size: 18px; margin-bottom: 20px;"><strong>স্কাউটার মোঃ রাকিব হাসান শিপু ও স্কাউটার সামিন রহমানের সংকলিত বই স্কাউটিংয়ের A to Z – “স্কাউট হ্যান্ডবুক”।</strong></p>
+            
+            <p>এই বইয়ে তুলে ধরা হয়েছে:</p>
+            <ul class="feature-list">
+                <li>✅ জুলাই অভ্যুত্থানে শহীদ স্কাউট ব্যক্তিত্ব ও মহান মুক্তিযুদ্ধে অংশগ্রহণকারী স্কাউট ব্যক্তিবর্গের তথ্য</li>
+                <li>✅ স্কাউটিংয়ের গোড়ার ইতিহাস থেকে শুরু করে বাংলাদেশ ও বিশ্ব স্কাউটিং</li>
+                <li>✅ তিন শাখার প্রোগ্রাম, অ্যাওয়ার্ড ও ব্যাজ সিস্টেম</li>
+                <li>✅ দড়ির কাজ, প্রাথমিক চিকিৎসা, অনুমান ও পর্যবেক্ষণ, উদ্ধার কাজ, রোগী বহন ইত্যাদি।</li>
+                <li>✅ প্রতিটি অধ্যায়ের শেষে সংক্ষিপ্ত প্রশ্নোত্তর যা কাব, স্কাউট ও রোভার স্কাউটদের সর্বোচ্চ সম্মাননা অর্জনে সহায়ক হবে।</li>
+            </ul>
+            
+            <p style="margin-top: 20px; font-style: italic; color: #555;">
+                📖 বাংলাদেশ স্কাউটস কর্তৃক অনুমোদিত ২৫০ পৃষ্ঠার রঙিন A4 সাইজের হার্ড কভারের এই বইটির আনুষ্ঠানিকভাবে মোড়ক উন্মোচন করেন বাংলাদেশ স্কাউটস-এর আহ্বায়ক জনাব মোঃ এহছানুল হক এবং সদস্য সচিব জনাব মীর মাহবুবুর রহমান স্নিগ্ধ। এ সময় আরো উপস্থিত ছিলেন এডহক কমিটির অন্যান্য সদস্যবৃন্দ, যুগ্ম আহবায়কগন, বাংলাদেশ স্কাউটসের নির্বাহী পরিচালক ও প্রফেশনাল স্কাউট এক্সিকিউটিভগণ।
+            </p>
+
+            <div style="background: #fff; padding: 15px; border-radius: 8px; margin-top: 20px; border: 1px dashed #cbd5e1;">
+                <p style="margin: 0; font-size: 14px; text-align: center;">
+                    <i class="fa-solid fa-globe" style="color: green;"></i> বইটিতে ব্যবহৃত বিভিন্ন তথ্য ও রেফারেন্স বুক এই ওয়েবসাইটটি তে পাওয়া যাবে। সেই সাথে বইয়ের কিউআর কোড স্ক্যান করে ব্যবহারিক বিষয়গুলো দেখার জন্য ইউটিউব চ্যানেল ভিজিট করা যাবে।
+                </p>
+            </div>
+        </div>
+
+        <div class="video-container animate-up delay-1">
+            <iframe src="https://www.youtube.com/embed/9wB6TnYAJx4" title="Scout World Video" allowfullscreen></iframe>
+        </div>
+
+        <h2 class="section-title animate-up delay-2"><i class="fa-solid fa-pen-nib"></i> লেখক পরিচিতি</h2>
+
+        <div class="author-card animate-up delay-2">
+            <img src="https://i.postimg.cc/63DNmgGM/unnamed.png" alt="Md. Rakib Hasan Shipu" class="author-img">
+            <h3 class="author-name">মোঃ রাকিব হাসান শিপু</h3>
+            <p class="author-bio">
+                মোঃ রাকিব হাসান শিপু গাজীপুর জেলার সদর উপজেলার আউটপাড়া গ্রামে এক মুসলিম পরিবারে জন্মগ্রহণ করেন। পিতা মোঃ আবু হানিফ ও মাতা সালমা খাতুন। তিন ভাই-বোনের মধ্যে তিনি সর্বজ্যেষ্ঠ। শিক্ষাজীবনে তিনি গাজীপুরের রাণী বিলাসমনি সরকারি বালক উচ্চ বিদ্যালয় থেকে এসএসসি এবং আদমজী ক্যান্টনমেন্ট কলেজ, ঢাকা থেকে এইচএসসি সম্পন্ন করেন। পরবর্তীতে তিনি শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, সিলেট থেকে অনার্স ও মাস্টার্স ডিগ্রি অর্জন করেন। ২০১০ সালে তিনি স্কাউট আন্দোলনের সঙ্গে যুক্ত হন এবং অদ্যাবধি তা অব্যাহত রেখেছেন। তাঁর উল্লেখযোগ্য অর্জনের মধ্যে রয়েছে-২০১৪ সালে প্রেসিডেন্ট'স স্কাউট অ্যাওয়ার্ড ও সমাজ উন্নয়ন অ্যাওয়ার্ড (স্কাউট শাখা), ২০১৮ সালে ন্যাশনাল সার্ভিস অ্যাওয়ার্ড ও সমাজ উন্নয়ন অ্যাওয়ার্ড (রোভার শাখা), ২০১৯ সালে নম্বর টু দ্যা ন্যাশনাল সার্ভিস অ্যাওয়ার্ড এবং ২০২০ সালে প্রেসিডেন্ট'স রোভার স্কাউট অ্যাওয়ার্ড। তিনি বাংলাদেশ স্কাউটস-এর বিভিন্ন টাস্কফোর্স ও জাতীয় কমিটিতে সাফল্যের সাথে দায়িত্ব পালন করেছেন। বর্তমানে তিনি বাংলাদেশ স্কাউটস-এর প্রোগ্রাম বিষয়ক উপকমিটির যুগ্ম আহবায়ক হিসেবে দায়িত্ব পালন করছেন।
+            </p>
+            
+            <div class="achievements-box">
+                <h4><i class="fa-solid fa-medal"></i> অর্জনসমূহ</h4>
+                <ul>
+                    <li>উডব্যাজার (স্কাউট শাখা)</li>
+                    <li>প্রেসিডেন্ট'স স্কাউট, ২০১৪</li>
+                    <li>প্রেসিডেন্ট'স রোভার স্কাউট, ২০২০</li>
+                    <li>সমাজ উন্নয়ন অ্যাওয়ার্ড (স্কাউট ও রোভার শাখা)</li>
+                    <li>ন্যাশনাল সার্ভিস অ্যাওয়ার্ড ও নম্বর টু দ্যা ন্যাশনাল সার্ভিস অ্যাওয়ার্ড</li>
+                    <li>যুগ্ম আহবায়ক - প্রোগ্রাম বিষয়ক উপকমিটি, বাংলাদেশ স্কাউটস</li>
+                    <li>প্রাক্তন সদস্য - জাতীয় নির্বাহী কমিটি ও অ্যাডাল্ট রিসোর্সেস জাতীয় কমিটি</li>
+                    <li>স্কাউট লিডার - রাণী বিলাসমণি মুক্ত স্কাউট গ্রুপ, গাজীপুর</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="author-card animate-up delay-2">
+            <img src="https://i.postimg.cc/3xLVqVsJ/unnamed-(1).png" alt="Md. Muhtadi Muizur Rahman" class="author-img">
+            <h3 class="author-name">মোঃ মুহতাদি মুয়িজুর রহমান (সামিন)</h3>
+            <p class="author-bio">
+                মোঃ মুহতাদি মুয়িজুর রহমান (সামিন) যশোর জেলার মনিরামপুর উপজেলার দোলখোলা গ্রামে এক মুসলিম পরিবারে জন্মগ্রহণ করেন। পিতা এস. এম. মফিজুর রহমান ও মাতা শামছুন্নাহারের কনিষ্ঠ সন্তান সামিন শৈশব থেকেই নেতৃত্ব ও মানবিক মূল্যবোধে অনুপ্রাণিত। গাজীপুর জেলার রাণী বিলাসমনি সরকারি বালক উচ্চ বিদ্যালয়ে স্কাউটিংয়ে হাতে খড়ি। মনিরামপুর সরকারি বালক উচ্চ বিদ্যালয় থেকে এসএসসি, নটরডেম কলেজ, ময়মনসিংহ থেকে এইচএসসি এবং বর্তমানে ব্র্যাক বিশ্ববিদ্যালয়ে কম্পিউটার সাইন্সে অধ্যয়নরত। মোঃ সামিন রহমান ২০১৩ সালে স্কাউট আন্দোলনের সঙ্গে যুক্ত হন এবং অদ্যাবধি তা অব্যাহত রেখেছেন। তিনি গাজীপুর জেলার রাণী বিলাসমনি মুক্ত রোভার স্কাউট গ্রুপ প্রতিষ্ঠায় অগ্রণী ভূমিকা রাখেন এবং পরবর্তীতে অত্র গ্রুপের সিনিয়র রোভার মেটের দায়িত্ব পালন করেন। স্কাউটিং জীবনে 'সমাজ উন্নয়ন অ্যাওয়ার্ড' অর্জনসহ নানা অর্জনের অধিকারী মোঃ সামিন রহমান বর্তমানে বাংলাদেশ স্কাউটস এর মেসেঞ্জার অফ পিচ টাস্কফোর্সের একজন সদস্য ও বাংলাদেশ স্কাউটস গাজীপুর জেলার সহকারি কমিশনার হিসেবে দায়িত্ব পালন করছেন।
+            </p>
+        </div>
+
+    </div>
+
+    <footer>
+        <h2 style="margin: 0 0 10px 0; font-weight: 600;">Scout World</h2>
+        <p style="opacity: 0.7;">&copy; 2026 Scout World. All rights reserved.</p>
+        <div class="social-icons">
+            <a href="https://youtube.com/@scout-world?si=O7Xlbg-VgdQ2xPif" target="_blank" class="glass-icon youtube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://www.facebook.com/Scouthandbook1" target="_blank" class="glass-icon facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="glass-icon instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="glass-icon website" title="Website"><i class="fa-solid fa-globe"></i></a>
+        </div>
+    </footer>
+
+</body>
+</html>
